@@ -73,11 +73,14 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
 <section class="hero">
   <h1>S S Srujan Gowda</h1>
   <p class="role">Technical Program Manager · AI &amp; Data Platforms · Bengaluru</p>
+  <p class="sub">Looking for TPM / AI PM roles · Bengaluru or remote India</p>
   <p class="lead">I take AI and data products from PRD to production: scope, technical trade-offs, evals, risk, cost and launch. Nearly 4 years across program management and business analysis, with enough hands-on depth in Python, SQL, GCP, LLM evaluation and MCP to work closely with engineers and unblock delivery.</p>
   <div class="btns">
     <a class="primary" href="mailto:sssrujangowda@gmail.com">Email me</a>
     <a href="https://linkedin.com/in/s-s-srujan-gowda">LinkedIn</a>
     <a href="https://github.com/sssrujangowda">GitHub</a>
+    <a href="#demos">Live demos</a>
+    <a href="cv.pdf">Download CV</a>
     <a href="#work">See the work</a>
   </div>
   <div class="stats">
@@ -88,143 +91,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
   </div>
 </section>
 
-<section id="work">
-  <h2>Selected work</h2>
-  <p class="sub">Systems I owned at Tracxn Technologies, Nov 2024 to now. Described at a level that leaves out code and company data.</p>
-
-  <article class="case">
-    <h3>AI Data Engine: an agentic LLM research pipeline</h3>
-    <div class="meta">Roadmap to launch · Tracxn Technologies</div>
-    <div class="flow">
-      <span class="s">Sitemap</span><span class="a">→</span><span class="s">Scrape</span><span class="a">→</span><span class="s">LLM extraction</span><span class="a">→</span><span class="s">Entity resolution</span><span class="a">→</span><span class="s">Reconcile</span>
-    </div>
-    <div class="grid">
-      <div>
-        <h4>Problem</h4>
-        <p>Researching company data by hand across thousands of websites was slow and hard to keep consistent.</p>
-        <h4>What I did</h4>
-        <ul>
-          <li>Owned the roadmap and launch of a 7-stage pipeline.</li>
-          <li>Built in confidence scoring and evidence logging so every extracted fact can be traced to its source.</li>
-          <li>Scoped extraction to only the data each task needs, which cut LLM token spend.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Results</h4>
-        <ul>
-          <li class="result">Runs across 30,000+ company websites.</li>
-          <li class="result">Manual research time down 92%.</li>
-          <li>3,788 automated tests.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tags"><span class="tag">LLM pipelines</span><span class="tag">Entity resolution</span><span class="tag">Structured output</span><span class="tag">Python</span><span class="tag">GCP</span></div>
-  </article>
-
-  <article class="case">
-    <h3>LLM evaluation harness and quality gates</h3>
-    <div class="meta">Quality and release process · Tracxn Technologies</div>
-    <div class="flow">
-      <span class="s">Prompt change</span><span class="a">→</span><span class="s">67-case eval set</span><span class="a">→</span><span class="s">Rubric scoring</span><span class="a">→</span><span class="s">Pass gate</span><span class="a">→</span><span class="s">Release</span>
-    </div>
-    <div class="grid">
-      <div>
-        <h4>Problem</h4>
-        <p>Prompt edits could quietly break extraction quality, and nobody could see it until users did.</p>
-        <h4>What I did</h4>
-        <ul>
-          <li>Built an eval harness with a 67-case eval set and scoring rubrics.</li>
-          <li>Versioned prompts (v0.2 to v0.4) so every change can be compared and rolled back.</li>
-          <li>Made the eval a gate: no prompt change ships without passing it.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Results</h4>
-        <ul>
-          <li class="result">Every prompt change is measured before release.</li>
-          <li>Quality regressions are caught in review, not in production.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tags"><span class="tag">LLM evals</span><span class="tag">Prompt versioning</span><span class="tag">Quality gates</span></div>
-  </article>
-
-  <article class="case">
-    <h3>AI recruitment platform (live)</h3>
-    <div class="meta">Delivery lead · Tracxn Technologies</div>
-    <div class="grid">
-      <div>
-        <h4>Problem</h4>
-        <p>Screening, interview scheduling and feedback follow-ups were spread across tools, and rejected candidates were lost.</p>
-        <h4>What I did</h4>
-        <ul>
-          <li>Led delivery of one platform for the whole flow, used daily by recruiters and hiring managers.</li>
-          <li>Shipped AI re-matching, which scores rejected candidates against every other open role.</li>
-          <li>Connected the console to MCP, so internal users can complete recruitment workflows by talking to an AI assistant.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Results</h4>
-        <ul>
-          <li class="result">PRD to production in about 10 weeks.</li>
-          <li class="result">Rejections turned into a reusable talent pool.</li>
-          <li>233 APIs, 1,066 tests (FastAPI, PostgreSQL, Next.js).</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tags"><span class="tag">Product delivery</span><span class="tag">MCP</span><span class="tag">AI matching</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Next.js</span></div>
-  </article>
-
-  <article class="case">
-    <h3>MCP product QA automation</h3>
-    <div class="meta">Automation · Tracxn Technologies</div>
-    <div class="flow">
-      <span class="s">Documented filters</span><span class="a">→</span><span class="s">Call live MCP tools</span><span class="a">→</span><span class="s">Pass / Partial / Fail</span><span class="a">→</span><span class="s">Workbook to product team</span>
-    </div>
-    <div class="grid">
-      <div>
-        <h4>Problem</h4>
-        <p>Checking that an external MCP product still behaved as documented was manual and irregular.</p>
-        <h4>What I did</h4>
-        <ul>
-          <li>Automated a monthly test of every documented filter across 10 API endpoints against the live MCP tools.</li>
-          <li>Each result is classified Pass, Partial or Fail and mailed to the product team as a workbook.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Results</h4>
-        <ul>
-          <li class="result">A repeatable monthly quality report with no manual effort.</li>
-          <li>113 automated tests.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tags"><span class="tag">MCP</span><span class="tag">Test automation</span><span class="tag">API QA</span></div>
-  </article>
-
-  <article class="case">
-    <h3>Cloud cost governance and reporting</h3>
-    <div class="meta">Operations · Tracxn Technologies</div>
-    <div class="grid">
-      <div>
-        <h4>What I did</h4>
-        <ul>
-          <li>Replaced an always-on production database with a scheduled one, started or stopped from Google Chat through a secured webhook.</li>
-          <li>Built a spend-anomaly bot that flags GCP cost spikes within 4 hours, not at month-end billing.</li>
-          <li>Audited 22 GCP projects for shutdown.</li>
-          <li>Replaced a manual Excel error log with a test-gated BigQuery reporting model and dashboards.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Results</h4>
-        <ul>
-          <li class="result">Database run-time down about 69%.</li>
-          <li class="result">Contributed to a 90%+ cut in manual reporting effort.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tags"><span class="tag">FinOps</span><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Looker Studio</span></div>
-  </article>
+<section id="demos">
+  <h2>Live demos</h2>
+  <p class="sub">Small public projects you can open and try.</p>
 
   <!-- DEMOS: add a card here for each public demo you publish, with its live link and repo link. -->
 
@@ -238,7 +107,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
       </div>
       <div>
         <h4>What it shows</h4>
-        <p>Three prompt versions scored on 28 test cases, with a release gate that blocks any version that does not beat the current one and reach 85%.</p>
+        <p>Three prompt versions scored on 60 made-up cases, 20 of them held out. The release gate passed the second version and blocked the third, which cost more and scored no better.</p>
       </div>
     </div>
     <div class="btns"><a class="primary" href="https://sssrujangowda.github.io/prompt-eval-harness/">Live demo</a><a href="https://github.com/sssrujangowda/prompt-eval-harness">Code</a></div>
@@ -274,6 +143,150 @@ footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);f
       </div>
     </div>
     <div class="btns"><a class="primary" href="https://github.com/sssrujangowda/jobs-tracker-mcp#demo">Live demo</a><a href="https://github.com/sssrujangowda/jobs-tracker-mcp">Code</a></div>
+  </article>
+</section>
+
+<section id="work">
+  <h2>Selected work</h2>
+  <p class="sub">Systems I owned at Tracxn Technologies, Nov 2024 to now. Described at a level that leaves out code and company data.</p>
+
+  <article class="case">
+    <h3>AI Data Engine: an agentic LLM research pipeline</h3>
+    <div class="meta">Roadmap to launch · Tracxn Technologies</div>
+    <p><b>My role:</b> Program manager. I owned the roadmap and launch.</p>
+    <div class="flow">
+      <span class="s">Sitemap</span><span class="a">→</span><span class="s">Scrape</span><span class="a">→</span><span class="s">LLM extraction</span><span class="a">→</span><span class="s">Entity resolution</span><span class="a">→</span><span class="s">Reconcile</span>
+    </div>
+    <div class="grid">
+      <div>
+        <h4>Problem</h4>
+        <p>Researching company data by hand across thousands of websites was slow and hard to keep consistent.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Owned the roadmap and launch of a 7-stage pipeline.</li>
+          <li>Built in confidence scoring and evidence logging so every extracted fact can be traced to its source.</li>
+          <li>Scoped extraction to only the data each task needs, which cut LLM token spend.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Results</h4>
+        <ul>
+          <li class="result">Runs across 30,000+ company websites.</li>
+          <li class="result">Manual research time down 92%.</li>
+          <li>3,788 automated tests.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">LLM pipelines</span><span class="tag">Entity resolution</span><span class="tag">Structured output</span><span class="tag">Python</span><span class="tag">GCP</span></div>
+  </article>
+
+  <article class="case">
+    <h3>LLM evaluation harness and quality gates</h3>
+    <div class="meta">Quality and release process · Tracxn Technologies</div>
+    <p><b>My role:</b> I designed and built the eval set, scoring rubrics and release gate.</p>
+    <div class="flow">
+      <span class="s">Prompt change</span><span class="a">→</span><span class="s">67-case eval set</span><span class="a">→</span><span class="s">Rubric scoring</span><span class="a">→</span><span class="s">Pass gate</span><span class="a">→</span><span class="s">Release</span>
+    </div>
+    <div class="grid">
+      <div>
+        <h4>Problem</h4>
+        <p>Prompt edits could quietly break extraction quality, and nobody could see it until users did.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Built an eval harness with a 67-case eval set and scoring rubrics.</li>
+          <li>Versioned prompts (v0.2 to v0.4) so every change can be compared and rolled back.</li>
+          <li>Made the eval a gate: no prompt change ships without passing it.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Results</h4>
+        <ul>
+          <li class="result">Every prompt change is measured before release.</li>
+          <li>Quality regressions are caught in review, not in production.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">LLM evals</span><span class="tag">Prompt versioning</span><span class="tag">Quality gates</span></div>
+  </article>
+
+  <article class="case">
+    <h3>AI recruitment platform (live)</h3>
+    <div class="meta">Delivery lead · Tracxn Technologies</div>
+    <p><b>My role:</b> Delivery lead, from PRD to production.</p>
+    <div class="grid">
+      <div>
+        <h4>Problem</h4>
+        <p>Screening, interview scheduling and feedback follow-ups were spread across tools, and rejected candidates were lost.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Led delivery of one platform for the whole flow, used daily by recruiters and hiring managers.</li>
+          <li>Shipped AI re-matching, which scores rejected candidates against every other open role.</li>
+          <li>Connected the console to MCP, so internal users can complete recruitment workflows by talking to an AI assistant.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Results</h4>
+        <ul>
+          <li class="result">PRD to production in about 10 weeks.</li>
+          <li class="result">Rejections turned into a reusable talent pool.</li>
+          <li>233 APIs, 1,066 tests (FastAPI, PostgreSQL, Next.js).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">Product delivery</span><span class="tag">MCP</span><span class="tag">AI matching</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Next.js</span></div>
+  </article>
+
+  <article class="case">
+    <h3>MCP product QA automation</h3>
+    <div class="meta">Automation · Tracxn Technologies</div>
+    <p><b>My role:</b> I scoped and built the monthly test run.</p>
+    <div class="flow">
+      <span class="s">Documented filters</span><span class="a">→</span><span class="s">Call live MCP tools</span><span class="a">→</span><span class="s">Pass / Partial / Fail</span><span class="a">→</span><span class="s">Workbook to product team</span>
+    </div>
+    <div class="grid">
+      <div>
+        <h4>Problem</h4>
+        <p>Checking that an external MCP product still behaved as documented was manual and irregular.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Automated a monthly test of every documented filter across 10 API endpoints against the live MCP tools.</li>
+          <li>Each result is classified Pass, Partial or Fail and mailed to the product team as a workbook.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Results</h4>
+        <ul>
+          <li class="result">A repeatable monthly quality report with no manual effort.</li>
+          <li>113 automated tests.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">MCP</span><span class="tag">Test automation</span><span class="tag">API QA</span></div>
+  </article>
+
+  <article class="case">
+    <h3>Cloud cost governance and reporting</h3>
+    <div class="meta">Operations · Tracxn Technologies</div>
+    <p><b>My role:</b> I led the cost work and built the alerts and reporting.</p>
+    <div class="grid">
+      <div>
+        <h4>What I did</h4>
+        <ul>
+          <li>Replaced an always-on production database with a scheduled one, started or stopped from Google Chat through a secured webhook.</li>
+          <li>Built a spend-anomaly bot that flags GCP cost spikes within 4 hours, not at month-end billing.</li>
+          <li>Audited 22 GCP projects for shutdown.</li>
+          <li>Replaced a manual Excel error log with a test-gated BigQuery reporting model and dashboards.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Results</h4>
+        <ul>
+          <li class="result">Database run-time down about 69%.</li>
+          <li class="result">Contributed to a 90%+ cut in manual reporting effort.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tags"><span class="tag">FinOps</span><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Looker Studio</span></div>
   </article>
 </section>
 
