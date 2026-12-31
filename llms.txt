@@ -6,7 +6,7 @@ Contact: sssrujangowda@gmail.com
 
 ## Selected work (Tracxn Technologies, Nov 2024 to now)
 
-Roles: Program Manager (Nov 2025 to now, leads a team of 8), Associate Program Manager (Nov 2024 to Nov 2025).
+Roles: Program Manager (Nov 2025 to now, promoted after one year, leads a team of 8), Associate Program Manager (Nov 2024 to Nov 2025).
 
 - AI Data Engine: owned the roadmap and launch of a 7-stage agentic LLM research pipeline. Runs across 30,000+ company websites; manual research time down 92%.
 - LLM evaluation and quality gates: designed and built a 67-case eval set, scoring rubrics and a release gate that every prompt change must pass.
