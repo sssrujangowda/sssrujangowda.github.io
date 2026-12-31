@@ -21,8 +21,7 @@
 @font-face{font-family:"Space Grotesk";src:url(assets/heading.woff2) format("woff2");font-weight:500 700;font-display:swap}
 :root{--ink:#10192e;--muted:#55607a;--line:#dfe3ea;--rule:#cbd6d8;--bg:#fcfbf8;--tint:#edf3f3;--card:#ffffff;--accent:#0f766e;--on-accent:#ffffff;--accent-soft:#e0f0ee;--tag:#0b5f58;--panel:#10192e;--foot:#10192e;--mint:#7fe0d0;--bad:#ffb4a8;--head:"Space Grotesk",system-ui,sans-serif}
 @supports (color:light-dark(red,red)){
- :root{color-scheme:light dark;--ink:light-dark(#10192e,#eef2f9);--muted:light-dark(#55607a,#a9b4cb);--line:light-dark(#dfe3ea,#2a3754);--rule:light-dark(#cbd6d8,#2f3d5c);--bg:light-dark(#fcfbf8,#0d1424);--tint:light-dark(#edf3f3,#121b2f);--card:light-dark(#ffffff,#18223a);--accent:light-dark(#0f766e,#5fd3c2);--on-accent:light-dark(#ffffff,#07211e);--accent-soft:light-dark(#e0f0ee,#173b42);--tag:light-dark(#0b5f58,#9ae6da);--panel:light-dark(#10192e,#18223a);--foot:light-dark(#10192e,#080d19)}
- :root[data-theme=light]{color-scheme:light}
+ :root{color-scheme:light;--ink:light-dark(#10192e,#eef2f9);--muted:light-dark(#55607a,#a9b4cb);--line:light-dark(#dfe3ea,#2a3754);--rule:light-dark(#cbd6d8,#2f3d5c);--bg:light-dark(#fcfbf8,#0d1424);--tint:light-dark(#edf3f3,#121b2f);--card:light-dark(#ffffff,#18223a);--accent:light-dark(#0f766e,#5fd3c2);--on-accent:light-dark(#ffffff,#07211e);--accent-soft:light-dark(#e0f0ee,#173b42);--tag:light-dark(#0b5f58,#9ae6da);--panel:light-dark(#10192e,#18223a);--foot:light-dark(#10192e,#080d19)}
  :root[data-theme=dark]{color-scheme:dark}
 }
 *{box-sizing:border-box}
@@ -95,6 +94,9 @@ li{margin-bottom:5px}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
 .flow .s{background:var(--tint);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600}
 .flow .a{color:var(--muted)}
+.call{background:var(--tint);border-radius:10px;padding:16px 20px;margin-top:20px}
+.call h4{margin-top:0}
+.call p{margin:0;max-width:78ch}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tag{font-size:13px;background:var(--accent-soft);color:var(--tag);border-radius:6px;padding:3px 9px}
 .demos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -174,7 +176,7 @@ footer a{color:var(--mint)}
 
 <section id="work" class="band tint"><div class="wrap">
   <h2>Selected work</h2>
-  <p class="sub">Systems I owned at Tracxn Technologies, Nov 2024 to now, with 4,800+ automated tests kept green across 2 live systems. Described at a level that leaves out code and company data.</p>
+  <p class="sub">Tracxn is a data company that brings many data points on a large number of companies together in one place. These are systems I owned there, Nov 2024 to now, with 4,800+ automated tests kept green across 2 live systems. Described at a level that leaves out code and company data.</p>
 
   <details open>
     <summary><div><h3>AI Data Engine: an agentic LLM research pipeline</h3><div class="meta">Roadmap to launch · Tracxn Technologies</div></div><div class="fig"><div class="num">92%</div>less manual research time</div></summary>
@@ -203,6 +205,8 @@ footer a{color:var(--mint)}
         </ul>
       </div>
     </div>
+    <div class="call"><h4>Hard call: Re-check every page, or only the ones that need updating?</h4><p>Company data has to stay fresh, but finding the right pages on each website again for every refresh took too long. We grouped URLs into categories by their pattern, so a refresh can go to the pages that need updating. The trade-off is that a page with an unusual URL can land in the wrong group.</p></div>
+    <div class="call"><h4>Hard call: Extract photos of people, or leave them out?</h4><p>On some websites, photos were not clearly matched to names, so linking them directly caused errors. We dropped the idea, because a missing photo is better than the wrong person's photo.</p></div>
     <div class="tags"><span class="tag">LLM pipelines</span><span class="tag">Entity resolution</span><span class="tag">Structured output</span><span class="tag">Python</span><span class="tag">GCP</span></div>
     </div>
   </details>
@@ -233,6 +237,7 @@ footer a{color:var(--mint)}
         </ul>
       </div>
     </div>
+    <div class="call"><h4>Hard call: One prompt for every company, or separate handling by type?</h4><p>One prompt would have been simpler to look after. But Tracxn covers many kinds of companies, and their websites are structured differently. A prompt that worked for funding companies did not work for others. We handled them separately and covered edge cases such as Mr, Mrs and Late before people's names. That left more to test, which is why every change has to pass the eval.</p></div>
     <div class="tags"><span class="tag">LLM evals</span><span class="tag">Prompt versioning</span><span class="tag">Quality gates</span></div>
     </div>
   </details>
@@ -261,6 +266,7 @@ footer a{color:var(--mint)}
         </ul>
       </div>
     </div>
+    <div class="call"><h4>Hard call: Launch everything at once, or move people over in steps?</h4><p>People were used to the old system, and changing all of it in one go would have been hard to adopt. We introduced the new platform step by step, so teams could shift gradually. The trade-off was a period when the old and new ways of working overlapped.</p></div>
     <div class="tags"><span class="tag">Product delivery</span><span class="tag">MCP</span><span class="tag">AI matching</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Next.js</span></div>
     </div>
   </details>
@@ -401,12 +407,12 @@ footer a{color:var(--mint)}
 </div></footer>
 
 <script>
-(()=>{const b=document.getElementById("theme"),r=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)");
+(()=>{const b=document.getElementById("theme"),r=document.documentElement;
 if(!CSS.supports("color","light-dark(red,red)"))return;
-const cur=()=>r.dataset.theme||(m.matches?"dark":"light"),
+const cur=()=>r.dataset.theme||"light",
 label=()=>{b.title="Switch to "+(cur()==="dark"?"light":"dark")+" theme";b.setAttribute("aria-label",b.title)};
 b.onclick=()=>{r.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}label()};
-m.addEventListener("change",label);label();b.hidden=false})();
+label();b.hidden=false})();
 </script>
 </body>
 </html>
