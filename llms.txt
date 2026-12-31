@@ -1,0 +1,32 @@
+# S S Srujan Gowda
+
+> Technical Program Manager for AI and data platforms, based in Bengaluru, India. Nearly 4 years across program management and business analysis. Looking for TPM / AI PM roles in Bengaluru or remote India.
+
+Contact: sssrujangowda@gmail.com
+
+## Selected work (Tracxn Technologies, Nov 2024 to now)
+
+- AI Data Engine: owned the roadmap and launch of a 7-stage agentic LLM research pipeline. Runs across 30,000+ company websites; manual research time down 92%.
+- LLM evaluation and quality gates: designed and built a 67-case eval set, scoring rubrics and a release gate that every prompt change must pass.
+- AI recruitment platform: led delivery from PRD to production in about 10 weeks. Used daily by recruiters and hiring managers.
+- MCP product QA automation: scoped and built a monthly test of every documented filter across 10 API endpoints.
+- Cloud cost governance: led the work that cut database run-time by about 69%, plus alerts that flag cost spikes within 4 hours.
+
+## Earlier
+
+- Business Analyst, Heraizen Technologies, Feb 2023 to Oct 2024. Led end-to-end delivery for the company's first medical-university client, coordinating a 6-person team.
+- B.E. Civil Engineering, Sahyadri College of Engineering and Management, 2018 to 2022.
+
+## Skills
+
+Program planning, PRDs, risk and dependency management, stakeholder management, LLM evaluation, MCP, AI agents, Python, SQL, BigQuery, GCP.
+
+## Links
+
+- [Portfolio](https://sssrujangowda.github.io/): full case studies and recruiter Q&A
+- [CV](https://sssrujangowda.github.io/cv.pdf): PDF
+- [Prompt eval harness](https://sssrujangowda.github.io/prompt-eval-harness/): public demo, made-up data
+- [JD and CV matcher](https://sssrujangowda.github.io/jd-cv-matcher/): public demo, made-up data
+- [Jobs tracker MCP server](https://github.com/sssrujangowda/jobs-tracker-mcp): public demo, made-up data
+- [LinkedIn](https://linkedin.com/in/s-s-srujan-gowda)
+- [GitHub](https://github.com/sssrujangowda)
