@@ -9,7 +9,7 @@ Contact: sssrujangowda@gmail.com
 - AI Data Engine: owned the roadmap and launch of a 7-stage agentic LLM research pipeline. Runs across 30,000+ company websites; manual research time down 92%.
 - LLM evaluation and quality gates: designed and built a 67-case eval set, scoring rubrics and a release gate that every prompt change must pass.
 - AI recruitment platform: led delivery from PRD to production in about 10 weeks. Used daily by recruiters and hiring managers.
-- MCP product QA automation: scoped and built a monthly test of every documented filter across 10 API endpoints.
+- MCP product QA automation: gave input on a monthly test of every documented filter across 10 API endpoints; teammates wrote the code.
 - Cloud cost governance: led the work that cut database run-time by about 69%, plus alerts that flag cost spikes within 4 hours.
 
 ## Earlier

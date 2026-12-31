@@ -19,10 +19,11 @@
 <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 @font-face{font-family:"Space Grotesk";src:url(assets/heading.woff2) format("woff2");font-weight:500 700;font-display:swap}
-:root{--ink:#10192e;--muted:#55607a;--line:#dfe3ea;--rule:#cbd6d8;--bg:#fcfbf8;--tint:#edf3f3;--card:#ffffff;--accent:#0f766e;--on-accent:#ffffff;--accent-soft:#e0f0ee;--tag:#0b5f58;--panel:#10192e;--foot:#10192e;--mint:#7fe0d0;--bad:#ffb4a8;--head:"Space Grotesk",system-ui,sans-serif}
+:root{--ink:#10192e;--muted:#55607a;--line:#dfe3ea;--rule:#cbd6d8;--bg:#fcfbf8;--tint:#edf3f3;--card:#ffffff;--accent:#0f766e;--on-accent:#ffffff;--accent-soft:#e0f0ee;--tag:#0b5f58;--panel:#10192e;--foot:#10192e;--drop:#b23a2a;--fix:#8a5a00;--mint:#7fe0d0;--bad:#ffb4a8;--head:"Space Grotesk",system-ui,sans-serif}
 @supports (color:light-dark(red,red)){
  :root{color-scheme:light;--ink:light-dark(#10192e,#eef2f9);--muted:light-dark(#55607a,#a9b4cb);--line:light-dark(#dfe3ea,#2a3754);--rule:light-dark(#cbd6d8,#2f3d5c);--bg:light-dark(#fcfbf8,#0d1424);--tint:light-dark(#edf3f3,#121b2f);--card:light-dark(#ffffff,#18223a);--accent:light-dark(#0f766e,#5fd3c2);--on-accent:light-dark(#ffffff,#07211e);--accent-soft:light-dark(#e0f0ee,#173b42);--tag:light-dark(#0b5f58,#9ae6da);--panel:light-dark(#10192e,#18223a);--foot:light-dark(#10192e,#080d19)}
  :root[data-theme=dark]{color-scheme:dark}
+ :root{--drop:light-dark(#b23a2a,#ffb4a8);--fix:light-dark(#8a5a00,#f2c879)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -94,6 +95,21 @@ li{margin-bottom:5px}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 6px}
 .flow .s{background:var(--tint);border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600}
 .flow .a{color:var(--muted)}
+.found{font-weight:600}
+.out{border-top:1px solid var(--line);margin-top:20px;padding-top:6px;align-items:center}
+.bars{margin:12px 0 0;font-size:14px}
+.bars figcaption{color:var(--muted);margin-bottom:8px}
+.bars div{display:grid;grid-template-columns:78px 1fr 32px;gap:10px;align-items:center;margin-bottom:6px}
+.bars i{height:14px;background:var(--muted);border-radius:0 4px 4px 0}
+.bars .now i{background:var(--accent)}
+.bars b{font-variant-numeric:tabular-nums;text-align:right}
+.gate{float:right;margin-left:14px;font:600 13px/1 var(--head);padding:6px 10px;border:1.5px solid;border-radius:6px}
+.gate.fix{color:var(--fix)}.gate.ok{color:var(--accent)}.gate.no{color:var(--drop)}
+.sign{font:600 clamp(20px,2.4vw,26px)/1.3 var(--head);color:var(--mint);margin:0 0 36px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin:0 0 48px}
+.proof dt{font:600 18px/1.3 var(--head);margin-bottom:6px}
+.proof dd{margin:0;color:var(--muted);font-size:15px}
+.kit{font-size:22px;font-weight:600;border-top:1px solid var(--line);padding-top:36px}
 .call{background:var(--tint);border-radius:10px;padding:16px 20px;margin-top:20px}
 .call h4{margin-top:0}
 .call p{margin:0;max-width:78ch}
@@ -119,9 +135,16 @@ footer{background:var(--foot);color:#b8c1d6;padding:72px 0}
 footer h2{color:#fff;font-size:clamp(28px,3.4vw,38px);margin-bottom:12px}
 footer p{margin:0 0 6px}
 footer a{color:var(--mint)}
+.touch{display:grid;grid-template-columns:1fr 1.2fr;gap:36px 56px}
+.touch label{display:block;font:600 18px/1.3 var(--head);color:#fff;margin-bottom:10px}
+.touch textarea{display:block;width:100%;font:inherit;color:#fff;background:#18223a;border:1px solid #6b7894;border-radius:9px;padding:12px 14px;margin-bottom:14px;resize:vertical}
+.touch .btn{font-family:inherit;background:var(--mint);border-color:var(--mint);color:#07211e;cursor:pointer}
+.touch .btn:hover{background:#fff;border-color:#fff}
+#qnote{font-size:14px;margin-top:12px}
 @media (max-width:900px){
  .hero{grid-template-columns:1fr;gap:44px;padding-top:52px;padding-bottom:60px}
  .demos{grid-template-columns:1fr;max-width:560px}
+ .proof{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:680px){
  .wrap{padding-left:20px;padding-right:20px}
@@ -135,8 +158,15 @@ footer a{color:var(--mint)}
  summary::after{grid-column:2;grid-row:1}
  .num{font-size:28px}
  .body{padding:20px}
- .grid,.skills,.item{grid-template-columns:1fr}
+ .grid,.skills,.item,.proof,.touch{grid-template-columns:1fr}
  .item{gap:4px}
+}
+@media (prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:.35s}
+ :root{interpolate-size:allow-keywords}
+ details::details-content{block-size:0;overflow:clip;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+ details[open]::details-content{block-size:auto}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -176,7 +206,7 @@ footer a{color:var(--mint)}
 
 <section id="work" class="band tint"><div class="wrap">
   <h2>Selected work</h2>
-  <p class="sub">Tracxn is a data company that brings many data points on a large number of companies together in one place. These are systems I owned there, Nov 2024 to now, with 4,800+ automated tests kept green across 2 live systems. Described at a level that leaves out code and company data.</p>
+  <p class="sub">Tracxn is a data company that brings many data points on a large number of companies together in one place. These are systems I owned or contributed to there, Nov 2024 to now, with 4,800+ automated tests kept green across 2 live systems. Described at a level that leaves out code and company data.</p>
 
   <details open>
     <summary><div><h3>AI Data Engine: an agentic LLM research pipeline</h3><div class="meta">Roadmap to launch · Tracxn Technologies</div></div><div class="fig"><div class="num">92%</div>less manual research time</div></summary>
@@ -189,24 +219,34 @@ footer a{color:var(--mint)}
       <div>
         <h4>Problem</h4>
         <p>Researching company data by hand across thousands of websites was slow and hard to keep consistent.</p>
-        <h4>What I did</h4>
+        <h4>What we found</h4>
+        <p class="found">Page URLs follow patterns, so we could tell what a page was about before opening it.</p>
+        <h4>Constraints</h4>
+        <ul><li>Every website is structured differently.</li><li>Every extra field extracted costs LLM tokens.</li><li>Company data has to stay fresh.</li></ul>
+      </div>
+      <div>
+        <h4>What I decided and did</h4>
         <ul>
           <li>Owned the roadmap and launch of a 7-stage pipeline.</li>
           <li>Built in confidence scoring and evidence logging so every extracted fact can be traced to its source.</li>
           <li>Scoped extraction to only the data each task needs, which cut LLM token spend.</li>
         </ul>
       </div>
+    </div>
+    <div class="grid out">
       <div>
-        <h4>Results</h4>
+        <h4>Output</h4>
         <ul>
           <li class="result">Runs across 30,000+ company websites.</li>
           <li class="result">Manual research time down 92%.</li>
           <li>3,788 automated tests.</li>
         </ul>
       </div>
+      <figure class="bars" role="img" aria-label="Manual research time fell 92 percent, from 100 to 8"><figcaption>Manual research time (before = 100)</figcaption><div><span>Before</span><i style="width:100%"></i><b>100</b></div><div class="now"><span>Now</span><i style="width:8%"></i><b>8</b></div></figure>
     </div>
-    <div class="call"><h4>Hard call: Re-check every page, or only the ones that need updating?</h4><p>Company data has to stay fresh, but finding the right pages on each website again for every refresh took too long. We grouped URLs into categories by their pattern, so a refresh can go to the pages that need updating. The trade-off is that a page with an unusual URL can land in the wrong group.</p></div>
-    <div class="call"><h4>Hard call: Extract photos of people, or leave them out?</h4><p>On some websites, photos were not clearly matched to names, so linking them directly caused errors. We dropped the idea, because a missing photo is better than the wrong person's photo.</p></div>
+    <div class="call"><span class="gate ok">✓ Shipped</span><h4>Hard call: Re-check every page, or only the ones that need updating?</h4><p>Company data has to stay fresh, but finding the right pages on each website again for every refresh took too long. We grouped URLs into categories by their pattern, so a refresh can go to the pages that need updating. The trade-off is that a page with an unusual URL can land in the wrong group.</p></div>
+    <div class="call"><span class="gate no">✗ Dropped</span><h4>Hard call: Extract photos of people, or leave them out?</h4><p>On some websites, photos were not clearly matched to names, so linking them directly caused errors. We dropped the idea, because a missing photo is better than the wrong person's photo.</p></div>
+    <div class="call"><span class="gate fix">↻ Missed, then fixed</span><h4>What I missed: pages with very long lists of people</h4><p>The model's answer was cut off part-way on those pages. I split them into smaller parts, and split again whenever an answer was still too long.</p></div>
     <div class="tags"><span class="tag">LLM pipelines</span><span class="tag">Entity resolution</span><span class="tag">Structured output</span><span class="tag">Python</span><span class="tag">GCP</span></div>
     </div>
   </details>
@@ -222,22 +262,31 @@ footer a{color:var(--mint)}
       <div>
         <h4>Problem</h4>
         <p>Prompt edits could quietly break extraction quality, and nobody could see it until users did.</p>
-        <h4>What I did</h4>
+        <h4>What we found</h4>
+        <p class="found">A prompt that worked for funding companies did not work for other companies.</p>
+        <h4>Constraints</h4>
+        <ul><li>Company websites are structured in different ways.</li><li>A small edit can break quality without anyone noticing.</li></ul>
+      </div>
+      <div>
+        <h4>What I decided and did</h4>
         <ul>
           <li>Built an eval harness with a 67-case eval set and scoring rubrics.</li>
           <li>Versioned prompts (v0.2 to v0.4) so every change can be compared and rolled back.</li>
           <li>Made the eval a gate: no prompt change ships without passing it.</li>
         </ul>
       </div>
+    </div>
+    <div class="grid out">
       <div>
-        <h4>Results</h4>
+        <h4>Output</h4>
         <ul>
           <li class="result">Every prompt change is measured before release.</li>
           <li>Quality regressions are caught in review, not in production.</li>
         </ul>
       </div>
+      
     </div>
-    <div class="call"><h4>Hard call: One prompt for every company, or separate handling by type?</h4><p>One prompt would have been simpler to look after. But Tracxn covers many kinds of companies, and their websites are structured differently. A prompt that worked for funding companies did not work for others. We handled them separately and covered edge cases such as Mr, Mrs and Late before people's names. That left more to test, which is why every change has to pass the eval.</p></div>
+    <div class="call"><span class="gate ok">✓ Shipped</span><h4>Hard call: One prompt for every company, or separate handling by type?</h4><p>One prompt would have been simpler to look after. But Tracxn covers many kinds of companies, and their websites are structured differently. We handled funding companies and others separately and covered edge cases such as Mr, Mrs and Late before people's names. That left more to test, which is why every change has to pass the eval.</p></div>
     <div class="tags"><span class="tag">LLM evals</span><span class="tag">Prompt versioning</span><span class="tag">Quality gates</span></div>
     </div>
   </details>
@@ -250,53 +299,35 @@ footer a{color:var(--mint)}
       <div>
         <h4>Problem</h4>
         <p>Screening, interview scheduling and feedback follow-ups were spread across tools, and rejected candidates were lost.</p>
-        <h4>What I did</h4>
+        <h4>What we found</h4>
+        <p class="found">People were using the Claude browser extension to work in our console. The same comments kept repeating, and that gave it away. The console was designed for humans, not for AI.</p>
+        <h4>Constraints</h4>
+        <ul><li>About 10 weeks from PRD to production.</li><li>Recruiters and hiring managers were used to the old system.</li></ul>
+      </div>
+      <div>
+        <h4>What I decided and did</h4>
         <ul>
           <li>Led delivery of one platform for the whole flow, used daily by recruiters and hiring managers.</li>
           <li>Shipped AI re-matching, which scores rejected candidates against every other open role.</li>
-          <li>Connected the console to MCP, so internal users can complete recruitment workflows by talking to an AI assistant.</li>
+          <li>Built and tested an MCP connection with the team, so people can do recruitment work by talking to an AI assistant.</li>
         </ul>
       </div>
+    </div>
+    <div class="grid out">
       <div>
-        <h4>Results</h4>
+        <h4>Output</h4>
         <ul>
           <li class="result">PRD to production in about 10 weeks.</li>
           <li class="result">Rejections turned into a reusable talent pool.</li>
+          <li class="result">Used across Tracxn for recruitment.</li>
           <li>233 APIs, 1,066 tests (FastAPI, PostgreSQL, Next.js).</li>
         </ul>
       </div>
+      
     </div>
-    <div class="call"><h4>Hard call: Launch everything at once, or move people over in steps?</h4><p>People were used to the old system, and changing all of it in one go would have been hard to adopt. We introduced the new platform step by step, so teams could shift gradually. The trade-off was a period when the old and new ways of working overlapped.</p></div>
+    <div class="call"><span class="gate ok">✓ Built and tested</span><h4>Hard call: Let AI click through the screens, or give it its own way in?</h4><p>People had already chosen to work through an AI assistant, so we decided to design for that. With MCP, the assistant can use the workflow directly, and a person confirms every change before it is saved. The aim is lower token use and less friction.</p></div>
+    <div class="call"><span class="gate ok">✓ Shipped</span><h4>Hard call: Launch everything at once, or move people over in steps?</h4><p>People were used to the old system, and changing all of it in one go would have been hard to adopt. We introduced the new platform step by step, so teams could shift gradually. The trade-off was a period when the old and new ways of working overlapped.</p></div>
     <div class="tags"><span class="tag">Product delivery</span><span class="tag">MCP</span><span class="tag">AI matching</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">Next.js</span></div>
-    </div>
-  </details>
-
-  <details>
-    <summary><div><h3>MCP product QA automation</h3><div class="meta">Automation · Tracxn Technologies</div></div><div class="fig"><div class="num">10</div>API endpoints tested every month</div></summary>
-    <div class="body">
-    <p><b>My role:</b> I scoped and built the monthly test run.</p>
-    <div class="flow">
-      <span class="s">Documented filters</span><span class="a">→</span><span class="s">Call live MCP tools</span><span class="a">→</span><span class="s">Pass / Partial / Fail</span><span class="a">→</span><span class="s">Workbook to product team</span>
-    </div>
-    <div class="grid">
-      <div>
-        <h4>Problem</h4>
-        <p>Checking that an external MCP product still behaved as documented was manual and irregular.</p>
-        <h4>What I did</h4>
-        <ul>
-          <li>Automated a monthly test of every documented filter across 10 API endpoints against the live MCP tools.</li>
-          <li>Each result is classified Pass, Partial or Fail and mailed to the product team as a workbook.</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Results</h4>
-        <ul>
-          <li class="result">A repeatable monthly quality report with no manual effort.</li>
-          <li>113 automated tests.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="tags"><span class="tag">MCP</span><span class="tag">Test automation</span><span class="tag">API QA</span></div>
     </div>
   </details>
 
@@ -306,7 +337,15 @@ footer a{color:var(--mint)}
     <p><b>My role:</b> I led the cost work and built the alerts and reporting.</p>
     <div class="grid">
       <div>
-        <h4>What I did</h4>
+        <h4>Problem</h4>
+        <p>An always-on database and month-end billing meant cost problems were noticed late.</p>
+        <h4>What we found</h4>
+        <p class="found">The database was running all the time, but was needed for only about a third of it.</p>
+        <h4>Constraints</h4>
+        <ul><li>The production database still had to be there when people needed it.</li><li>22 GCP projects to review.</li></ul>
+      </div>
+      <div>
+        <h4>What I decided and did</h4>
         <ul>
           <li>Replaced an always-on production database with a scheduled one, started or stopped from Google Chat through a secured webhook.</li>
           <li>Built a spend-anomaly bot that flags GCP cost spikes within 4 hours, not at month-end billing.</li>
@@ -314,15 +353,55 @@ footer a{color:var(--mint)}
           <li>Replaced a manual Excel error log with a test-gated BigQuery reporting model and dashboards.</li>
         </ul>
       </div>
+    </div>
+    <div class="grid out">
       <div>
-        <h4>Results</h4>
+        <h4>Output</h4>
         <ul>
           <li class="result">Database run-time down about 69%.</li>
           <li class="result">Contributed to a 90%+ cut in manual reporting effort.</li>
         </ul>
       </div>
+      <figure class="bars" role="img" aria-label="Database run-time fell about 69 percent, from 100 to about 31"><figcaption>Database run-time (before = 100)</figcaption><div><span>Always on</span><i style="width:100%"></i><b>100</b></div><div class="now"><span>Scheduled</span><i style="width:31%"></i><b>~31</b></div></figure>
     </div>
+    <div class="call"><span class="gate fix">↻ Missed, then fixed</span><h4>What I missed: a cost check that silently did not run</h4><p>One scheduled check failed to start and nothing told us. No alert was lost that day, but it could have been. I added automatic retries and wrote up the incident.</p></div>
     <div class="tags"><span class="tag">FinOps</span><span class="tag">GCP</span><span class="tag">BigQuery</span><span class="tag">Looker Studio</span></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><div><h3>MCP product QA automation</h3><div class="meta">Automation · Tracxn Technologies</div></div><div class="fig"><div class="num">10</div>API endpoints tested every month</div></summary>
+    <div class="body">
+    <p><b>My role:</b> I gave input on the testing. My teammates wrote the code.</p>
+    <div class="flow">
+      <span class="s">Documented filters</span><span class="a">→</span><span class="s">Call live MCP tools</span><span class="a">→</span><span class="s">Pass / Partial / Fail</span><span class="a">→</span><span class="s">Workbook to product team</span>
+    </div>
+    <div class="grid">
+      <div>
+        <h4>Problem</h4>
+        <p>Checking that an external MCP product still behaved as documented was manual and irregular.</p>
+        <h4>Constraints</h4>
+        <ul><li>Tests had to run against the live MCP tools.</li><li>Every documented filter had to be covered, across 10 API endpoints.</li></ul>
+      </div>
+      <div>
+        <h4>What we did</h4>
+        <ul>
+          <li>Automated a monthly test of every documented filter across 10 API endpoints against the live MCP tools.</li>
+          <li>Each result is classified Pass, Partial or Fail and mailed to the product team as a workbook.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid out">
+      <div>
+        <h4>Output</h4>
+        <ul>
+          <li class="result">A repeatable monthly quality report with no manual effort.</li>
+          <li>113 automated tests.</li>
+        </ul>
+      </div>
+      
+    </div>
+    <div class="tags"><span class="tag">MCP</span><span class="tag">Test automation</span><span class="tag">API QA</span></div>
     </div>
   </details>
 
@@ -354,13 +433,23 @@ footer a{color:var(--mint)}
 <section id="experience" class="band tint"><div class="wrap">
   <h2>Experience</h2>
   <p class="sub">Nearly 4 years.</p>
-  <div class="item"><div class="when">Nov 2024 – Present</div><div><b>Program Manager – AI Products &amp; Internal Platforms</b>Tracxn Technologies, Bengaluru</div></div>
+  <div class="item"><div class="when">Nov 2024 – Present</div><div><b>Program Manager – AI Products &amp; Internal Platforms</b>Tracxn Technologies, Bengaluru. Led a team of 8.</div></div>
   <div class="item"><div class="when">Feb 2023 – Oct 2024</div><div><b>Business Analyst</b>Heraizen Technologies, Bengaluru. Led end-to-end delivery for the company's first medical-university client (Examination and Finance modules), coordinating a 6-person team; owned requirements, functional specs, change requests and UAT sign-off.</div></div>
   <div class="item"><div class="when">2018 – 2022</div><div><b>B.E. Civil Engineering</b>Sahyadri College of Engineering and Management. Certifications: Microsoft Power BI, Coursera Business Analysis.</div></div>
 </div></section>
 
 <section id="skills" class="band"><div class="wrap">
   <h2>Skills</h2>
+  <p class="sub">Management first, each with where I used it.</p>
+  <dl class="proof">
+    <div><dt>Roadmap and scope</dt><dd>Owned the roadmap and launch of a 7-stage AI pipeline. Took a recruitment platform from PRD to production in about 10 weeks.</dd></div>
+    <div><dt>Stakeholders</dt><dd>Single point of contact between university stakeholders and engineering for the company's first medical-university client.</dd></div>
+    <div><dt>Team coordination</dt><dd>Led a team of 8 at Tracxn. Coordinated a 6-person team at Heraizen and delivered on time.</dd></div>
+    <div><dt>Change and adoption</dt><dd>Moved recruiters to a new platform step by step. Managed client change requests.</dd></div>
+    <div><dt>Risk and quality</dt><dd>Put a release gate on every prompt change. Owned UAT sign-off before every client handoff.</dd></div>
+    <div><dt>Cost</dt><dd>Cut database run-time by about 69%. Set up alerts that flag cost spikes within 4 hours.</dd></div>
+  </dl>
+  <h3 class="kit">Methods and tools</h3>
   <div class="skills">
     <div><h4>Program &amp; product</h4><p>Roadmaps, PRDs, spec-driven development, risk and dependency management, cost governance, stakeholder management, cross-functional delivery, OKRs, Agile/Scrum, JIRA, UAT</p></div>
     <div><h4>AI / LLM</h4><p>LLM evaluation, prompt and context engineering, MCP, AI agents, agentic coding (Claude Code, Gemini / Vertex AI), structured output, entity resolution, token-cost tracking</p></div>
@@ -374,36 +463,49 @@ footer a{color:var(--mint)}
   <p class="sub">Short answers. For anything else, <a href="mailto:sssrujangowda@gmail.com">email me</a>.</p>
   <details>
     <summary><h3>What kind of role are you looking for?</h3></summary>
-    <p>TPM or AI PM roles, in Bengaluru or remote in India.</p>
+    <p><b>TPM or AI PM, anywhere between the first PRD and the last production bug.</b> Bengaluru is ideal, because I love short trips around the city (yes, even with the traffic). Remote in India works too. That commute is even shorter.</p>
   </details>
   <details>
     <summary><h3>What was your own part in these projects?</h3></summary>
-    <p>I owned the roadmap and launch of the AI Data Engine, and led delivery of the recruitment platform from PRD to production. I designed and built the LLM evaluation harness, scoped and built the MCP product QA run, and led the cloud cost work.</p>
+    <p><b>Short version: if it slipped, it was my problem.</b> I owned the roadmap and launch of the AI Data Engine, and led delivery of the recruitment platform from PRD to production. I designed and built the LLM evaluation harness and led the cloud cost work. On the MCP product QA run I gave input, and my teammates wrote the code.</p>
   </details>
   <details>
     <summary><h3>How technical are you?</h3></summary>
-    <p>I work hands-on with Python, SQL, GCP, LLM evaluation and MCP, enough to challenge estimates and unblock engineers. I built the public demos on this page with Claude Code, and their code is on GitHub.</p>
+    <p><b>Technical enough to question an estimate, and polite enough to stay invited to the meeting.</b> I work hands-on with Python, SQL, GCP, LLM evaluation and MCP. I built the public demos on this page with Claude Code, and their code is on GitHub.</p>
   </details>
   <details>
     <summary><h3>How do you decide an AI feature is ready to ship?</h3></summary>
-    <p>With an evaluation set and a release gate. At Tracxn, no prompt change ships without passing a 67-case eval. The <a href="https://sssrujangowda.github.io/prompt-eval-harness/">prompt eval demo</a> shows the same idea on made-up data, including a version the gate blocked.</p>
+    <p><b>When it passes the test, not when the demo looks good.</b> At Tracxn, no prompt change ships without passing a 67-case eval. The <a href="https://sssrujangowda.github.io/prompt-eval-harness/">prompt eval demo</a> shows the same idea on made-up data, including a version the gate blocked.</p>
   </details>
   <details>
     <summary><h3>Have you worked directly with clients?</h3></summary>
-    <p>Yes. At Heraizen I was the single point of contact between university stakeholders and engineering for the company's first medical-university client. I gathered requirements, managed change requests, coordinated a 6-person team and owned UAT sign-off.</p>
+    <p><b>Yes, including the famous "just one small change".</b> At Heraizen I was the single point of contact between university stakeholders and engineering for the company's first medical-university client. I gathered requirements, managed change requests, coordinated a 6-person team and owned UAT sign-off.</p>
   </details>
   <details>
     <summary><h3>Can I see the Tracxn systems?</h3></summary>
-    <p>No. I describe them here without code or company data. The public demos use made-up data, so you can open those and read their code.</p>
+    <p><b>Those stay behind the office door, sorry.</b> The public demos are wide open, though. They use made-up data, so click anything and read the code.</p>
   </details>
 </div></section>
 
 </main>
 
 <footer id="contact"><div class="wrap">
-  <h2>Get in touch</h2>
-  <p><a href="mailto:sssrujangowda@gmail.com">sssrujangowda@gmail.com</a> · <a href="https://linkedin.com/in/s-s-srujan-gowda">LinkedIn</a> · <a href="https://github.com/sssrujangowda">GitHub</a></p>
-  <p>Bengaluru, India</p>
+  <p class="sign">If it can't pass the gate, it doesn't ship.</p>
+  <div class="touch">
+    <div>
+      <h2>Get in touch</h2>
+      <p><a href="mailto:sssrujangowda@gmail.com">sssrujangowda@gmail.com</a></p>
+      <p><a href="https://linkedin.com/in/s-s-srujan-gowda">LinkedIn</a> · <a href="https://github.com/sssrujangowda">GitHub</a></p>
+      <p>Bengaluru, India</p>
+    </div>
+    <form action="mailto:sssrujangowda@gmail.com" method="get">
+      <input type="hidden" name="subject" value="Question from your portfolio">
+      <label for="q">Ask me anything</label>
+      <textarea id="q" name="body" rows="4" required aria-describedby="qnote"></textarea>
+      <button class="btn" type="submit">Write the email</button>
+      <p id="qnote">Opens your email app with your question filled in. I reply to the address you send it from.</p>
+    </form>
+  </div>
 </div></footer>
 
 <script>
